@@ -1,0 +1,26 @@
+[package]
+name = "microyolo"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+authors = ["jorgeandrecastro"]
+description = "YOLO-style bounding box decoding, scoring and NMS for microcontrollers: no_std, no alloc, no FPU (pure integer / fixed-point)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/jorgeandrecastro/microyolo"
+homepage = "https://github.com/jorgeandrecastro/microyolo"
+documentation = "https://docs.rs/microyolo"
+readme = "README.md"
+keywords = ["yolo", "no-std", "embedded", "object-detection", "nms"]
+categories = ["no-std::no-alloc", "embedded", "computer-vision"]
+exclude = [".github/", "*.zip"]
+
+[features]
+default = []
+
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
